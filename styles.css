@@ -875,6 +875,20 @@ button:focus-visible {
   transition: color .2s;
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  max-width: 100%;
+}
+
+.project-link-pending {
+  font: 700 11px var(--headline);
+  color: #536454;
+  white-space: nowrap;
+}
+
 .project-link:hover {
   color: #5f8e34;
 }
@@ -2187,4 +2201,55 @@ button:focus-visible {
   .contact-actions .button {
     max-width: 100%;
   }
+}
+
+/* Plínio Hairstyle: conceptual brand preview, without client photographs. */
+.showcase-plinio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(18px, 4vw, 35px) 18px 48px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #302820, #161514 75%);
+  color: #f5e9d8;
+}
+
+.plinio-kicker, .plinio-domain {
+  font: 700 10px var(--headline);
+  letter-spacing: .12em;
+  color: #d7bc8d;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.plinio-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.plinio-wordmark strong {
+  font: 400 clamp(38px, 7vw, 76px)/1 Georgia, serif;
+  letter-spacing: .09em;
+  color: #e8cc9c;
+}
+
+.plinio-wordmark > span {
+  font: 500 15px var(--headline);
+  letter-spacing: .32em;
+  margin-top: 12px;
+}
+
+.plinio-wordmark i {
+  width: 52px;
+  height: 1px;
+  background: #d7bc8d;
+  margin: 20px 0;
+}
+
+.plinio-wordmark small {
+  font: 500 10px var(--headline);
+  letter-spacing: .12em;
 }

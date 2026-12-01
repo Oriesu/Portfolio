@@ -20,6 +20,8 @@ function art(type) {
       return `<div class="showcase showcase-fonycon"><div class="fonycon-meta"><span>WEB CORPORATIVA</span><strong>fonycon.es <span aria-hidden="true">↗</span></strong></div>
         <div class="fonycon-screenshot">${photo('fonycon', 'Captura original de la web corporativa de Fonycon')}</div>
         <div class="fonycon-vertical" aria-hidden="true">DISEÑO & DESARROLLO WEB</div></div>`;
+    case 'plinio':
+      return `<div class="showcase showcase-plinio" aria-hidden="true"><div class="plinio-kicker">DISEÑO WEB / ES · EN · NL · PT</div><div class="plinio-wordmark"><strong>PLÍNIO</strong><span>HAIRSTYLE</span><i></i><small>IMAGEN · ESTILO · VISAGISMO</small></div><div class="plinio-domain">pliniohairstyles.netlify.app</div></div>`;
     case 'bot':
       return `<div class="showcase showcase-skylbot"><div class="skylbot-intro"><span class="skylbot-dot" aria-hidden="true"></span><span>DISCORD / BOT COLABORATIVO</span><strong>SKYLBOT</strong></div>
         <div class="skylbot-chat">${photo('skylbot', 'Captura real de una conversación con Skylbot en Discord: blackjack, saldo y trabajo')}</div>
@@ -42,18 +44,29 @@ function art(type) {
 function safeText(value) { return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); }
 function projectCard(project) {
   const isSite = (project.kind === 'web' || project.kind === 'hybrid') && Boolean(project.url);
-  const isPublicRepo = project.kind === 'software' && project.visibility === 'public' && Boolean(project.url);
+  const isPublicRepo = project.visibility === 'public' && Boolean(project.repository || (project.kind === 'software' && project.url));
   const role = project.ownership === 'coautor' ? 'COAUTOR' : 'AUTOR';
-  const action = isSite
-    ? `<a class="project-link" href="${safeText(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visitar la web de ${safeText(project.title)}"><span class="external-link-icon">↗</span><span>Visitar web</span>${icons.arrow}</a>`
-    : isPublicRepo
-      ? `<a class="project-link" href="${safeText(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ver código de ${safeText(project.title)} en GitHub">${icons.github}<span>Código</span>${icons.arrow}</a>`
-      : `<span class="project-private"><span aria-hidden="true">↗</span> Repositorio privado</span>`;
+  const repoAction = isPublicRepo
+    ? `<a class="project-link" href="${safeText(project.repository || project.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ver código de ${safeText(project.title)} en GitHub">${icons.github}<span>Código</span>${icons.arrow}</a>`
+    : '';
+  const siteAction = isSite
+    ? `<a class="project-link" href="${safeText(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visitar la web de ${safeText(project.title)}"><span class="external-link-icon">↗</span><span>${isPublicRepo ? 'Web' : 'Visitar web'}</span>${icons.arrow}</a>`
+    : '';
+  const appAction = (url, label) => url
+    ? `<a class="project-link" href="${safeText(url)}" target="_blank" rel="noopener noreferrer" aria-label="${safeText(label)} de ${safeText(project.title)}"><span>${safeText(label)}</span>${icons.arrow}</a>`
+    : `<span class="project-link-pending">${safeText(label)}</span>`;
+  const actions = [repoAction, siteAction];
+  if (Object.hasOwn(project, 'androidUrl')) actions.push(appAction(project.androidUrl, 'Android app'));
+  if (Object.hasOwn(project, 'iosUrl')) actions.push(appAction(project.iosUrl, 'iOS app'));
+  const availableActions = actions.filter(Boolean);
+  const action = availableActions.length > 1
+    ? `<div class="project-links">${availableActions.join('')}</div>`
+    : availableActions[0] || `<span class="project-private"><span aria-hidden="true">↗</span> Repositorio privado</span>`;
   const status = project.status === 'development' ? `<span class="project-status">En construcción</span>` : '';
   return `<article class="project-card ${project.feature ? 'featured' : ''} ${project.wide ? 'project-wide' : ''}" data-ownership="${project.ownership}" data-visibility="${project.visibility}" data-kind="${project.kind}" data-project="${safeText(project.id)}"><div class="project-art art-${safeText(project.art)}-wrap">${art(project.art)}<div class="art-watermark">${safeText(project.number)} / ${String(projects.length).padStart(2, '0')}</div></div><div class="project-content"><div class="project-overline"><span>${safeText(project.number)} / ${safeText(project.kicker)}</span><span class="project-role">${role}</span></div><div class="project-title-row"><h3>${safeText(project.title)}</h3></div>${status}<p>${safeText(project.summary)}</p><div class="project-footer"><div class="project-tags">${project.tags.map(x => `<span>${safeText(x)}</span>`).join('')}</div>${action}</div></div></article>`;
 }
 function renderProjects(filter = 'todos') {
-  const items = projects.filter(project => filter === 'todos' || (filter === 'publico' ? (project.kind === 'software' && project.visibility === 'public') : filter === 'webs' ? (project.kind === 'web' || (project.kinds || []).includes('web')) : project.ownership === filter));
+  const items = projects.filter(project => filter === 'todos' || (filter === 'publico' ? (project.visibility === 'public') : filter === 'webs' ? (project.kind === 'web' || (project.kinds || []).includes('web')) : project.ownership === filter));
   grid.innerHTML = items.map(projectCard).join('');
   results.textContent = `${items.length} ${items.length === 1 ? 'proyecto' : 'proyectos'}`;
   filters.forEach(button => {

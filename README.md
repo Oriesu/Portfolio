@@ -10,8 +10,9 @@ Portfolio personal de **Javi (Oriesu)**, desarrollador de software y estudiante 
 | --- | --- | --- |
 | **a11y-engine** | Motor de auditoría de accesibilidad web. En desarrollo; código privado. | [Portfolio](https://oriesu.netlify.app/#proyectos) |
 | **UrOwnKeyboard** | Gestor de distribuciones de teclado para Linux, con editor visual y CLI. | [GitHub](https://github.com/Oriesu/UrOwnKeyboard) |
-| **Wombo Combo** | Juego social con aplicación móvil y versión web. | [Web](https://wombocombo.netlify.app/) |
+| **[Wombo Combo](https://github.com/Oriesu/Wombo-Combo)** | Juego social para grupos disponible en la web y como aplicación Android e iOS. | [GitHub](https://github.com/Oriesu/Wombo-Combo) · [Web](https://wombocombo.netlify.app/) · [Android app](https://play.google.com/store/apps/developer?id=Oriesu&hl=es) · iOS app |
 | **Fonycon** | Web corporativa publicada para una empresa. | [Web](https://fonycon.es/) |
+| **Plínio Hairstyle** | Web corporativa multilingüe de peluquería y asesoramiento de imagen, con galería de servicios, comparador antes/después y formulario de contacto. Repositorio privado. | [Web](https://pliniohairstyles.netlify.app/) |
 | **Dvorak para programar** | Distribución de teclado adaptada al español y a la programación. | [GitHub](https://github.com/Oriesu/Dvorak-para-programacion-en-espanol) |
 | **Skylbot** | Bot de Discord desarrollado en colaboración. | [GitHub](https://github.com/nestx0/Skylbot) |
 
